@@ -342,4 +342,44 @@ class CardDaoTest {
         assertDoesNotThrow(() -> CardDao.deleteCard("What is Java?"));
     }
 
+
+    @Test
+    void getCategoriesShouldReturnCategories() throws SQLException {
+        Connection mockConnection = mock(Connection.class);
+        PreparedStatement mockStatement = mock(PreparedStatement.class);
+        ResultSet mockResultSet = mock(ResultSet.class);
+
+        conn = mockConnection;
+
+        when(mockConnection.prepareStatement(anyString()))
+                .thenReturn(mockStatement);
+
+        when(mockStatement.executeQuery())
+                .thenReturn(mockResultSet);
+
+        when(mockResultSet.next())
+                .thenReturn(true)
+                .thenReturn(true)
+                .thenReturn(false);
+
+        when(mockResultSet.getString("category"))
+                .thenReturn("Animals")
+                .thenReturn("Science");
+
+        java.util.List<String> categories = CardDao.getCategories(1);
+
+        assertEquals(2, categories.size());
+        assertEquals("Animals", categories.get(0));
+        assertEquals("Science", categories.get(1));
+
+        verify(mockConnection).prepareStatement(
+                "SELECT DISTINCT category FROM flashcards WHERE user_id = ?"
+        );
+
+        verify(mockStatement).setInt(1, 1);
+        verify(mockStatement).executeQuery();
+        verify(mockResultSet, times(3)).next();
+    }
+
+
 }

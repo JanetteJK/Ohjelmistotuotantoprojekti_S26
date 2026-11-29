@@ -1,23 +1,32 @@
+
 package controller;
 
+import dao.CardDao;
 import entity.Card;
+import entity.User;
 import javafx.embed.swing.JFXPanel;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Group;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedConstruction;
 import org.mockito.MockedStatic;
 
 import java.lang.reflect.Field;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.*;
 
 class QuizControllerTest {
 
@@ -26,10 +35,6 @@ class QuizControllerTest {
 
     @BeforeAll
     static void startJavaFxToolkit() {
-        /*
-         * Initializes the JavaFX toolkit so JavaFX controls can be created in tests.
-         * JFXPanel is enough for headless controller-level testing.
-         */
         new JFXPanel();
     }
 
@@ -45,6 +50,7 @@ class QuizControllerTest {
         controller.answer2 = new RadioButton();
         controller.answer3 = new RadioButton();
         controller.submitAnswer = new Button();
+        controller.chooseAnswerLabel = new Label();
     }
 
     @Test
@@ -72,11 +78,16 @@ class QuizControllerTest {
 
     @Test
     void populateCategorySelectionShouldClearExistingItemsBeforeAddingNewCategories() {
-        controller.categorySelection.getItems().addAll("Old category", "Another old category");
+        controller.categorySelection.getItems().addAll(
+                "Old category", "Another old category"
+        );
 
         controller.populateCategorySelection(List.of("New category"));
 
-        assertEquals(List.of("New category"), controller.categorySelection.getItems());
+        assertEquals(
+                List.of("New category"),
+                controller.categorySelection.getItems()
+        );
     }
 
     @Test
@@ -85,14 +96,19 @@ class QuizControllerTest {
 
         controller.populateCategorySelection(null);
 
-        assertEquals(List.of("Existing category"), controller.categorySelection.getItems());
+        assertEquals(
+                List.of("Existing category"),
+                controller.categorySelection.getItems()
+        );
     }
 
     @Test
     void populateCategorySelectionShouldDoNothingWhenChoiceBoxIsNull() {
         controller.categorySelection = null;
 
-        assertDoesNotThrow(() -> controller.populateCategorySelection(List.of("Math")));
+        assertDoesNotThrow(
+                () -> controller.populateCategorySelection(List.of("Math"))
+        );
     }
 
     @Test
@@ -111,7 +127,8 @@ class QuizControllerTest {
     }
 
     @Test
-    void setQuestionShouldNotSetQuestionWhenQuizCardsAreFewerThanThree() throws Exception {
+    void setQuestionShouldNotSetQuestionWhenQuizCardsAreFewerThanThree()
+            throws Exception {
         QuizController controller = new QuizController();
 
         controller.questionSlot = new Label();
@@ -129,12 +146,16 @@ class QuizControllerTest {
     }
 
     @Test
-    void setQuestionShouldDisplayCurrentQuestionAndThreeAnswerOptions() throws Exception {
+    void setQuestionShouldDisplayCurrentQuestionAndThreeAnswerOptions()
+            throws Exception {
         Card firstCard = card("What is 2 + 2?", "4");
         Card secondCard = card("Capital of Finland?", "Helsinki");
         Card thirdCard = card("Color of the sky?", "Blue");
 
-        setPrivateField("quizCards", List.of(firstCard, secondCard, thirdCard));
+        setPrivateField(
+                "quizCards",
+                List.of(firstCard, secondCard, thirdCard)
+        );
 
         controller.setQuestion();
 
@@ -165,16 +186,18 @@ class QuizControllerTest {
     }
 
     @Test
-    void setQuestionShouldShowCompletionStateWhenIndexIsPastLastCard() throws Exception {
+    void setQuestionShouldShowCompletionStateWhenIndexIsPastLastCard()
+            throws Exception {
         setPrivateField("quizCards", List.of(
                 card("Question 1", "Answer 1"),
                 card("Question 2", "Answer 2"),
                 card("Question 3", "Answer 3")
         ));
         setPrivateField("index", 3);
-        setPrivateField("score", 2);
 
         setPrivateField("chooseAnswerLabel", mock(Label.class));
+
+        setPrivateField("score", 2);
 
         controller.setQuestion();
 
@@ -193,7 +216,29 @@ class QuizControllerTest {
     }
 
     @Test
-    void checkAnswerShouldIncreaseScoreWhenSelectedAnswerIsCorrect() throws Exception {
+    void endQuizShouldDisplayScoreAndHideAnswerControls() throws Exception {
+        setPrivateField("score", 5);
+
+        controller.endQuiz();
+
+        assertEquals(
+                bundle.getString("SUBHEADER_quiz_score") + 5,
+                controller.questionSlot.getText()
+        );
+        assertFalse(controller.answer1.isVisible());
+        assertFalse(controller.answer2.isVisible());
+        assertFalse(controller.answer3.isVisible());
+        assertFalse(controller.chooseAnswerLabel.isVisible());
+        assertEquals(
+                bundle.getString("ELEM_back"),
+                controller.submitAnswer.getText()
+        );
+        assertNotNull(controller.submitAnswer.getOnAction());
+    }
+
+    @Test
+    void checkAnswerShouldIncreaseScoreWhenSelectedAnswerIsCorrect()
+            throws Exception {
         setPrivateField("quizCards", List.of(
                 card("Question 1", "Answer 1"),
                 card("Question 2", "Answer 2"),
@@ -212,7 +257,8 @@ class QuizControllerTest {
     }
 
     @Test
-    void checkAnswerShouldNotIncreaseScoreWhenSelectedAnswerIsWrong() throws Exception {
+    void checkAnswerShouldNotIncreaseScoreWhenSelectedAnswerIsWrong()
+            throws Exception {
         setPrivateField("quizCards", List.of(
                 card("Question 1", "Answer 1"),
                 card("Question 2", "Answer 2"),
@@ -231,7 +277,8 @@ class QuizControllerTest {
     }
 
     @Test
-    void checkAnswerShouldClearSelectedAnswerAfterSubmitting() throws Exception {
+    void checkAnswerShouldClearSelectedAnswerAfterSubmitting()
+            throws Exception {
         setPrivateField("quizCards", List.of(
                 card("Question 1", "Answer 1"),
                 card("Question 2", "Answer 2"),
@@ -272,7 +319,6 @@ class QuizControllerTest {
                 card("Question 3", "Answer 3")
         ));
         setPrivateField("index", 2);
-        setPrivateField("chooseAnswerLabel", mock(Label.class));
 
         controller.setQuestion();
 
@@ -297,7 +343,8 @@ class QuizControllerTest {
     }
 
     @Test
-    void checkAnswerShouldNotIncreaseScoreWhenNoAnswerIsSelected() throws Exception {
+    void checkAnswerShouldNotIncreaseScoreWhenNoAnswerIsSelected()
+            throws Exception {
         setPrivateField("quizCards", List.of(
                 card("Question 1", "Answer 1"),
                 card("Question 2", "Answer 2"),
@@ -313,7 +360,156 @@ class QuizControllerTest {
     }
 
     @Test
-    void switchToCreateCards_shouldDelegateToPageController() throws Exception {
+    void startQuizShouldLoadQuizWhenAtLeastThreeCardsExist()
+            throws Exception {
+        Stage stage = mock(Stage.class);
+        ActionEvent event = mockStageForActionEvent(stage);
+
+        User user = mock(User.class);
+        when(user.getUserId()).thenReturn(1);
+
+        controller.currentUser = user;
+        controller.categorySelection.setValue("Math");
+
+        QuizController nextController = new QuizController();
+        initializeControllerControls(nextController);
+
+        List<Card> cards = List.of(
+                card("Question 1", "Answer 1"),
+                card("Question 2", "Answer 2"),
+                card("Question 3", "Answer 3")
+        );
+
+        Group root = new Group();
+
+        try (MockedStatic<CardDao> cardDao = mockStatic(CardDao.class);
+             MockedConstruction<FXMLLoader> loaders =
+                     mockConstruction(FXMLLoader.class, (loader, context) -> {
+                         when(loader.load()).thenReturn(root);
+                         when(loader.getController()).thenReturn(nextController);
+                     });
+             MockedConstruction<Scene> scenes =
+                     mockConstruction(Scene.class)) {
+
+            cardDao.when(() ->
+                    CardDao.getCardsBasedOnCategory("Math", 1)
+            ).thenReturn(new ArrayList<>(cards));
+
+            controller.startQuiz(event);
+
+            assertTrue(
+                    List.of("Question 1", "Question 2", "Question 3")
+                            .contains(nextController.questionSlot.getText())
+            );
+
+            verify(stage).setScene(any(Scene.class));
+            verify(stage).show();
+
+            assertEquals(1, loaders.constructed().size());
+            assertEquals(1, scenes.constructed().size());
+        }
+    }
+
+    @Test
+    void startQuizShouldReturnToCategorySelectionWhenFewerThanThreeCardsExist()
+            throws Exception {
+        Stage stage = mock(Stage.class);
+        ActionEvent event = mockStageForActionEvent(stage);
+
+        User user = mock(User.class);
+        when(user.getUserId()).thenReturn(1);
+
+        controller.currentUser = user;
+        controller.categorySelection.setValue("Math");
+
+        QuizController nextController = new QuizController();
+        initializeControllerControls(nextController);
+
+        List<String> categories = List.of("Math", "History");
+        Group root = new Group();
+
+        try (MockedStatic<CardDao> cardDao = mockStatic(CardDao.class);
+             MockedConstruction<FXMLLoader> loaders =
+                     mockConstruction(FXMLLoader.class, (loader, context) -> {
+                         when(loader.load()).thenReturn(root);
+                         when(loader.getController()).thenReturn(nextController);
+                     });
+             MockedConstruction<Scene> scenes =
+                     mockConstruction(Scene.class);
+             MockedConstruction<Alert> alerts =
+                     mockConstruction(Alert.class)) {
+
+            cardDao.when(() ->
+                    CardDao.getCardsBasedOnCategory("Math", 1)
+            ).thenReturn(new ArrayList<>(List.of(
+                    card("Question 1", "Answer 1"),
+                    card("Question 2", "Answer 2")
+            )));
+
+            cardDao.when(() ->
+                    CardDao.getCategories(1)
+            ).thenReturn(categories);
+
+            controller.startQuiz(event);
+
+            assertEquals(categories, nextController.categorySelection.getItems());
+
+            verify(stage).setScene(any(Scene.class));
+            verify(stage).show();
+
+            assertEquals(2, loaders.constructed().size());
+            assertEquals(1, alerts.constructed().size());
+        }
+    }
+
+    @Test
+    void returnToQuizShouldLoadCategoriesAndShowQuizSelection()
+            throws Exception {
+        Stage stage = mock(Stage.class);
+        ActionEvent event = mockStageForActionEvent(stage);
+
+        User user = mock(User.class);
+        when(user.getUserId()).thenReturn(1);
+
+        controller.currentUser = user;
+
+        QuizController nextController = new QuizController();
+        initializeControllerControls(nextController);
+
+        List<String> categories = List.of("Math", "History", "Science");
+        Group root = new Group();
+
+        try (MockedStatic<CardDao> cardDao = mockStatic(CardDao.class);
+             MockedConstruction<FXMLLoader> loaders =
+                     mockConstruction(FXMLLoader.class, (loader, context) -> {
+                         when(loader.load()).thenReturn(root);
+                         when(loader.getController()).thenReturn(nextController);
+                     });
+             MockedConstruction<Scene> scenes =
+                     mockConstruction(Scene.class)) {
+
+            cardDao.when(() ->
+                    CardDao.getCategories(1)
+            ).thenReturn(categories);
+
+            controller.returnToQuiz(event);
+
+            assertEquals(
+                    categories,
+                    nextController.categorySelection.getItems()
+            );
+
+            verify(stage).setScene(any(Scene.class));
+            verify(stage).show();
+
+            assertEquals(1, loaders.constructed().size());
+            assertEquals(1, scenes.constructed().size());
+        }
+    }
+
+    @Test
+    void switchToCreateCards_shouldDelegateToPageController()
+            throws Exception {
         MouseEvent mouseEvent = mock(MouseEvent.class);
 
         try (MockedStatic<PageController> pageController =
@@ -327,7 +523,8 @@ class QuizControllerTest {
     }
 
     @Test
-    void switchToLibrary_shouldDelegateToPageController() throws Exception {
+    void switchToLibrary_shouldDelegateToPageController()
+            throws Exception {
         MouseEvent mouseEvent = mock(MouseEvent.class);
 
         try (MockedStatic<PageController> pageController =
@@ -341,7 +538,8 @@ class QuizControllerTest {
     }
 
     @Test
-    void switchToProfile_shouldDelegateToPageController() throws Exception {
+    void switchToProfile_shouldDelegateToPageController()
+            throws Exception {
         MouseEvent mouseEvent = mock(MouseEvent.class);
 
         try (MockedStatic<PageController> pageController =
@@ -352,6 +550,28 @@ class QuizControllerTest {
             pageController.verify(() ->
                     PageController.switchToProfile(mouseEvent));
         }
+    }
+
+    private ActionEvent mockStageForActionEvent(Stage stage) {
+        Group group = mock(Group.class);
+        Scene scene = mock(Scene.class);
+
+        when(group.getScene()).thenReturn(scene);
+        when(scene.getWindow()).thenReturn(stage);
+
+        return new ActionEvent(group, null);
+    }
+
+    private void initializeControllerControls(QuizController quizController) {
+        quizController.categorySelection = new ChoiceBox<>();
+        quizController.startQuizButton = new Button();
+        quizController.cardSlot = new javafx.scene.layout.GridPane();
+        quizController.questionSlot = new Label();
+        quizController.answer1 = new RadioButton();
+        quizController.answer2 = new RadioButton();
+        quizController.answer3 = new RadioButton();
+        quizController.submitAnswer = new Button();
+        quizController.chooseAnswerLabel = new Label();
     }
 
     private Card card(String question, String answer) {
@@ -402,7 +622,8 @@ class QuizControllerTest {
         return field.getInt(controller);
     }
 
-    private void setPrivateField(String fieldName, Object value) throws Exception {
+    private void setPrivateField(String fieldName, Object value)
+            throws Exception {
         Field field = QuizController.class.getDeclaredField(fieldName);
         field.setAccessible(true);
         field.set(controller, value);

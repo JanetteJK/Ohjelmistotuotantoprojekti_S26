@@ -174,7 +174,7 @@ public class QuizController {
         QuizController qc = fxmlLoader.getController();
         qc.categories = CardDao.getCategories(currentUser.getUserId());
         qc.currentUser = currentUser;
-        qc.populateCategorySelection(categories);
+        qc.populateCategorySelection(qc.categories);
         stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);
