@@ -1,7 +1,7 @@
 # Sprint 7 review report
 
 ## Sprint Goal
-Goal for sprint 7 was to finalize some of the features that were already implemented,
+The goal for sprint 7 was to finalize some of the features that were already implemented,
 but mostly the focus was on testing and quality assurance and documentation. 
 We were able to fix bugs and usability issues that came up during testing. 
 
@@ -20,7 +20,7 @@ and made it easier to read.
  - Moved the site switching functionx to a seperate pageController file to remove 
 repeated code.
  - Added the confirmation alert to the delete card function
- - Added a alert function to the quiz page to inform the user that there are not enough questions to create a quiz
+ - Added an alert function to the quiz page to inform the user that there are not enough questions to create a quiz
  - Added a function to the library page to update the library immediately after a card is deleted
  - Implemented the switches to all the pages
 
