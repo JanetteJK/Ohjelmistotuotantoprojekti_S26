@@ -24,6 +24,8 @@ repeated code.
  - Added a function to the library page to update the library immediately after a card is deleted
  - Implemented the switches to all the pages
 
+![img.png](img.png)
+
 ## What Went Well
 
 
