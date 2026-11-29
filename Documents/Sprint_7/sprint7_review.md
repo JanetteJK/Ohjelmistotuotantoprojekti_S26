@@ -1,0 +1,37 @@
+# Sprint 7 review report
+
+## Sprint Goal
+Goal for sprint 7 was to finalize some of the features that were already implemented,
+but mostly the focus was on testing and quality assurance and documentation. 
+We were able to fix bugs and usability issues that came up during testing. 
+
+During testing we fixed the issue of the quiz opening up even after informing the user that
+there were not enough questions in the quiz. We also fixed the issue of card deletion not updating
+the library immediately by adding a confirmation alert after pressing delete.
+This way the user is also able to cancel the deletion of a card as well as 
+seeing the changes immediately.
+
+We also updated the README.md file to reflect the changes made during the sprint
+and made it easier to read.
+## Completed User Stories / Tasks
+
+
+## Refactored Codebase
+ - Moved the site switching functionx to a seperate pageController file to remove 
+repeated code.
+ - Added the confirmation alert to the delete card function
+ - Added a alert function to the quiz page to inform the user that there are not enough questions to create a quiz
+ - Added a function to the library page to update the library immediately after a card is deleted
+ - Implemented the switches to all the pages
+
+## What Went Well
+
+
+## What Could Be Improved
+
+## Time spent by each member during the sprint
+| Team member     | Hours spent |
+|-----------------|------|
+| Aatu Laakso     |      |
+| Janette Kotanen |      |
+| Sonja Meskus    |      |

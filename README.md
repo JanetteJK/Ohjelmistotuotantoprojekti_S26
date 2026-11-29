@@ -6,6 +6,7 @@ Flashers is a software which allows for the easy creation of and use of digital 
 
 The target audience for the application is students and teachers. Users are able to create an account, log in and create and view their own flashcards. They can also delete useless flashcards.
 
+The application is designed to be easy to use and supports multiple languages.
 
 ## Technologies and Dependencies
 
@@ -59,3 +60,10 @@ Localisation was implemented by using resource bundles. The application supports
 - Finnish
 - Korean
 - Japanese
+
+## Authors
+
+Team members:
+- Janette Kotanen
+- Aatu Laakso
+- Sonja Meskus
