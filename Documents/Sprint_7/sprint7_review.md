@@ -15,9 +15,13 @@ We also updated the README.md file to reflect the changes made during the sprint
 and made it easier to read.
 ## Completed User Stories / Tasks
 - [x] Conducted individual and group Heuristic Evaluation of the application
-    - All Heuristic reports: [here]()
-- [x] Added the final localization files
+    - All Heuristic reports [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Reports/Heuristics)
+- [x] Finished localization for newer features
 - [x] Tracked and fixed bugs
+  - Bug tracking [here]()
+- [x] Conducted User Acceptance Testing
+  - Acceptance test results [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Reports)
+
 
 
 ## Refactored Codebase
