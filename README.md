@@ -31,7 +31,15 @@ The main program uses the MVC model, with multiple controller classes to handle 
 ### Unit testing
 Unit test were implemented by using JUnit 5. Mockito was used to mock database and especially JavaFX components to prevent tests from opening GUI windows.
 ### Jenkins
-Jenkins was integrated to for CI/CD. The pipeline is as follows: Git repository >> Jenkins >> Maven build >> JUnit tests >> JACOCO  >> SonarQube Analysis >> Docker image >> Docker Hub
+Jenkins was integrated to for CI/CD. The pipeline is as follows: 
+1. Git repository
+2. Jenkins
+3. Maven build
+4. JUnit tests
+5. JACOCO
+6. SonarQube Analysis
+7. Docker image
+8. Docker Hub
 ### Localisation
 Localisation was implemented by using resource bundles. The application supports English, Finnish, Korean and Japanese. The user can change the language before signing in. The database localisation is handled by a translation table, which contains the translations for the flashcards.
 
