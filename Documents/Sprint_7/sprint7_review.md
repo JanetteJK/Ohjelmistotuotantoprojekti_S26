@@ -14,6 +14,10 @@ seeing the changes immediately.
 We also updated the README.md file to reflect the changes made during the sprint
 and made it easier to read.
 ## Completed User Stories / Tasks
+- [x] Conducted individual and group Heuristic Evaluation of the application
+    - All Heuristic reports: [here]()
+- [x] Added the final localization files
+- [x] Tracked and fixed bugs
 
 
 ## Refactored Codebase
