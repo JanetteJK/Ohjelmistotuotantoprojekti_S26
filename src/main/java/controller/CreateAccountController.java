@@ -56,8 +56,12 @@ public class CreateAccountController {
 
     public void createAccount() {
         User newUser = getUserCreationDetails();
-        UserDao.registerUser(newUser);
-        createAccountInfo.setText(LanguageManager.getBundle().getString("ELEM_account_created"));
+        if (UserDao.checkUsername(newUser)) {
+            createAccountInfo.setText("Username already taken.");
+        } else {
+            UserDao.registerUser(newUser);
+            createAccountInfo.setText(LanguageManager.getBundle().getString("ELEM_account_created"));
+        }
     }
 
     public void switchToStart(ActionEvent actionEvent) throws IOException {

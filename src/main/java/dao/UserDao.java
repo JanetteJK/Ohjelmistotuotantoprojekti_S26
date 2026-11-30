@@ -62,5 +62,31 @@ public class UserDao {
 
     }
 
+    public static boolean checkUsername(User u) {
+        if (conn == null) {
+            return false;
+        }
+
+        String sql = "SELECT username FROM users WHERE username = ?";
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
+
+            stmt.setString(1, u.getUserName());
+
+
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+
+                return true;
+            }
+
+        } catch (SQLException _) {
+            Logger.getLogger(UserDao.class.getName()).info("Error!");
+        }
+        return false;
+
+    }
+
 }
 

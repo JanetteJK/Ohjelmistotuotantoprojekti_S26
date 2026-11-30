@@ -29,6 +29,8 @@ repeated code.
  - Implemented the switches to all the pages
 
 ![img.png](img.png)
+<img src="sonarqube.png" alt="sonarqube.png" width="900"/>
+![codecoverage.png](codecoverage.png)
 
 ## What Went Well
 
