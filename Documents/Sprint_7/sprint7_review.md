@@ -18,7 +18,6 @@ and made it easier to read.
     - All Heuristic reports [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Reports/Heuristics)
 - [x] Finished localization for newer features
 - [x] Tracked and fixed bugs
-  - Bug tracking [here]()
 - [x] Conducted User Acceptance Testing
   - Acceptance test results [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Reports)
 
@@ -32,15 +31,22 @@ repeated code.
  - Added a function to the library page to update the library immediately after a card is deleted
  - Implemented the switches to all the pages
 
+### User Acceptance test results
 ![img.png](img.png)
+
+### SonarQube
 <img src="sonarqube.png" alt="sonarqube.png" width="900"/>
+
+### Code coverage
 ![codecoverage.png](codecoverage.png)
 
 ## What Went Well
-
+ - Communication between team members was good
+ - Managed to finish all sprint tasks in a timely manner
+ - The team managed to meetup and work together during the sprint
 
 ## What Could Be Improved
-
+  - none
 ## Time spent by each member during the sprint
 | Team member     | Hours spent |
 |-----------------|------|
