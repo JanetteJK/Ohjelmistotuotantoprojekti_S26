@@ -202,7 +202,7 @@ class QuizControllerTest {
         controller.setQuestion();
 
         assertEquals(
-                bundle.getString("SUBHEADER_quiz_score") + 2,
+                bundle.getString("SUBHEADER_quiz_score") + 2 + "/" + 3,
                 controller.questionSlot.getText()
         );
         assertFalse(controller.answer1.isVisible());
@@ -217,22 +217,31 @@ class QuizControllerTest {
 
     @Test
     void endQuizShouldDisplayScoreAndHideAnswerControls() throws Exception {
+        setPrivateField("quizCards", List.of(
+                card("Question 1", "Answer 1"),
+                card("Question 2", "Answer 2"),
+                card("Question 3", "Answer 3")
+        ));
+
         setPrivateField("score", 5);
 
         controller.endQuiz();
 
         assertEquals(
-                bundle.getString("SUBHEADER_quiz_score") + 5,
+                bundle.getString("SUBHEADER_quiz_score") + 5 + "/3",
                 controller.questionSlot.getText()
         );
+
         assertFalse(controller.answer1.isVisible());
         assertFalse(controller.answer2.isVisible());
         assertFalse(controller.answer3.isVisible());
         assertFalse(controller.chooseAnswerLabel.isVisible());
+
         assertEquals(
                 bundle.getString("ELEM_back"),
                 controller.submitAnswer.getText()
         );
+
         assertNotNull(controller.submitAnswer.getOnAction());
     }
 
@@ -330,7 +339,7 @@ class QuizControllerTest {
         assertEquals(3, getPrivateInt("index"));
         assertEquals(1, getPrivateInt("score"));
         assertEquals(
-                bundle.getString("SUBHEADER_quiz_score") + 1,
+                bundle.getString("SUBHEADER_quiz_score") + 1 + "/" + 3,
                 controller.questionSlot.getText()
         );
         assertEquals(

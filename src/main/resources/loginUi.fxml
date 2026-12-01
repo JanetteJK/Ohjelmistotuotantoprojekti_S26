@@ -94,8 +94,11 @@
                               <Button id="tOk" fx:id="tOk" mnemonicParsing="false" onAction="#tLogin" text="%ELEM_ok">
                                  <styleClass>
                                     <String fx:value="shadow" />
-                                    <String fx:value="darkPink" />
-                                 </styleClass></Button>
+                                    <String fx:value="cream" />
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin></Button>
                            </children>
                         </VBox>
                         <VBox prefHeight="334.0" prefWidth="100.0" />
@@ -135,23 +138,30 @@
                               <Button id="sOk" fx:id="sOk" mnemonicParsing="false" onAction="#sLogin" text="%ELEM_ok">
                                  <styleClass>
                                     <String fx:value="shadow" />
-                                    <String fx:value="darkPink" />
-                                 </styleClass></Button>
+                                    <String fx:value="cream" />
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin></Button>
                            </children>
                         </VBox>
                      </children>
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="165.0" prefWidth="637.0">
                      <children>
-                        <Label alignment="CENTER" prefHeight="94.0" prefWidth="298.0" text="%ELEM_create_account1" textAlignment="CENTER" wrapText="true">
+                        <Label alignment="CENTER" prefHeight="118.0" prefWidth="460.0" text="%ELEM_create_account1" textAlignment="CENTER" wrapText="true">
                            <font>
                               <Font name="Bell MT" size="24.0" />
                            </font>
                         </Label>
-                        <Hyperlink id="createAccount" fx:id="createAccount" onAction="#switchToCreateAccount" onMouseClicked="#switchToCreateAccount" styleClass="shadow" stylesheets="@style.css" text="%ELEM_create_account2" textFill="darkblue">
+                        <Hyperlink id="createAccount" fx:id="createAccount" onAction="#switchToCreateAccount" onMouseClicked="#switchToCreateAccount" prefHeight="98.0" prefWidth="252.0" stylesheets="@style.css" text="%ELEM_create_account2" textAlignment="CENTER" textFill="darkblue" wrapText="true">
                            <font>
                               <Font name="Bell MT Bold" size="24.0" />
                            </font>
+                           <styleClass>
+                              <String fx:value="shadow" />
+                              <String fx:value="hyperlink" />
+                           </styleClass>
                         </Hyperlink>
                      </children>
                   </HBox>
