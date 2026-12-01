@@ -49,7 +49,7 @@ repeated code.
   - none
 ## Time spent by each member during the sprint
 | Team member     | Hours spent |
-|-----------------|------|
-| Aatu Laakso     |      |
-| Janette Kotanen |      |
-| Sonja Meskus    |      |
+|-----------------|-------------|
+| Aatu Laakso     | 18          |
+| Janette Kotanen | 25          |
+| Sonja Meskus    | 20          |
