@@ -108,7 +108,7 @@ public class QuizController {
     }
 
     public void endQuiz(){
-        questionSlot.setText(bundle.getString("SUBHEADER_quiz_score") + this.score );
+        questionSlot.setText(bundle.getString("SUBHEADER_quiz_score") + this.score + "/" + quizCards.size());
         answer1.setVisible(false);
         answer2.setVisible(false);
         answer3.setVisible(false);
