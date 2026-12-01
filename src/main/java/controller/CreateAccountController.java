@@ -57,7 +57,7 @@ public class CreateAccountController {
     public void createAccount() {
         User newUser = getUserCreationDetails();
         if (UserDao.checkUsername(newUser)) {
-            createAccountInfo.setText("Username already taken.");
+            createAccountInfo.setText(LanguageManager.getBundle().getString("ELEM_username_in_use"));
         } else {
             UserDao.registerUser(newUser);
             createAccountInfo.setText(LanguageManager.getBundle().getString("ELEM_account_created"));
