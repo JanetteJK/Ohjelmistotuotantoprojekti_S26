@@ -8,7 +8,7 @@ The target audience for the application is students and teachers. Users are able
 
 The application is designed to be easy to use and supports multiple languages.
 
-## Technologies and Dependencies
+### Technologies and Dependencies
 
 | Area           | Technology       |
 |----------------|------------------|
@@ -22,15 +22,15 @@ The application is designed to be easy to use and supports multiple languages.
 | Code Cleanup   | SonarQube        |
 
 
-## Design and Development Methodology
+### Design and Development Methodology
 
 The main program uses the MVC model, with multiple controller classes to handle the individual pages of the program.
 
 
-## Functional Testing
-### Unit testing
+### Functional Testing
+#### Unit testing
 Unit test were implemented by using JUnit 5. Mockito was used to mock database and especially JavaFX components to prevent tests from opening GUI windows.
-### Jenkins
+#### Jenkins
 Jenkins was integrated to for CI/CD. The pipeline is as follows: 
 1. Git repository
 2. Jenkins
@@ -42,6 +42,24 @@ Jenkins was integrated to for CI/CD. The pipeline is as follows:
 8. Docker Hub
 ### Localisation
 Localisation was implemented by using resource bundles. The application supports English, Finnish, Korean and Japanese. The user can change the language before signing in. The database localisation is handled by a translation table, which contains the translations for the flashcards.
+## Product Vision
+- vision statement
+- main goals
+- key features
+- definition of successs
+
+## Project Plan & Sprint Structure
+- development methology eg agile scrum
+- Sprint lenght
+- Overview of all sprints
+  ### Sprint 1
+  ### Sprint 2
+  ### Sprint 3
+  ### Sprint 4
+  ### Sprint 5
+  ### Sprint 6
+  ### Sprint 7
+  ### Sprint 8
 
 ## Set-Up
 ### Requirements
