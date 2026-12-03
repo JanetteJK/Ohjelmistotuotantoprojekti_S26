@@ -2,11 +2,16 @@
 
 ## Overview and Project Objectives
 
-Flashers is a software which allows for the easy creation of and use of digital flashcards. By handling the flashcards digitally, they can be shared with users remotely and in multiples. This way, students and teachers can share their study materials with other students without unnecessary waste of resources or time.
+Flashers is a software that allows for the easy creation of and use of digital flashcards. By handling the flashcards digitally, they can be shared with users remotely and in multiples. This way, students and teachers can share their study materials with other students without unnecessary waste of resources or time,
+while also removing the need for paper flashcards.
 
-The target audience for the application is students and teachers. Users are able to create an account, log in and create and view their own flashcards. They can also delete useless flashcards.
+The target audience for the application is students and teachers. Users are able to create an account, log in and create, delete and view their own flashcards, as
+well as create quizzes to test their knowledge.
 
-The application is designed to be easy to use and supports multiple languages.
+The application is designed to be straightforward to use and support multiple languages.
+
+The overall duration of the project is divided into eight sprints with a two-week sprint length.
+The first four sprints are dedicated to the development of the application and the final four sprints are dedicated to the final testing, localization and quality assurance.
 
 ### Technologies and Dependencies
 
@@ -41,29 +46,57 @@ Jenkins was integrated to for CI/CD. The pipeline is as follows:
 7. Docker image
 8. Docker Hub
 ### Localisation
-Localisation was implemented by using resource bundles. The application supports English, Finnish, Korean and Japanese. The user can change the language before signing in. The database localisation is handled by a translation table, which contains the translations for the flashcards.
+Localisation was implemented by using resource bundles. 
+The user can change the language before signing in. The database localisation is handled by a translation table, which contains the translations for the flashcards.
+#### Supported languages
+- English
+- Finnish
+- Korean
+- Japanese
 ## Product Vision
-- vision statement
-- main goals
-- key features
-- definition of successs
+The product vision can be found in the Reports folder or by clicking [here]().
+The main goal is to create an easy-to-use application that
+excites and motivates users to study.
+
+#### Key features
+- Supports multiple languages
+- Personal account creation
+- Easy flashcard creation
+- Library to view created flashcards
+- Flashcard deletion
+- Quiz creation to test knowledge
+
+#### Definition of success
+- Users can create an account
+- Users can create and use flashcards
+- Users can create quizzes to test their knowledge
+- Users can view their own flashcards
+- Users can delete their own flashcards
+
 
 ## Project Plan & Sprint Structure
 - development methology eg agile scrum
 - Sprint lenght
 - Overview of all sprints
   ### Sprint 1
+  [Sprint 1 documents]()
   ### Sprint 2
+  [Sprint 2 documents]()
   ### Sprint 3
+  [Sprint 3 documents]()
   ### Sprint 4
+  [Sprint 4 documents]()
   ### Sprint 5
+  [Sprint 5 documents]()
   ### Sprint 6
+  [Sprint 6 documents]()
   ### Sprint 7
+  [Sprint 7 documents]()
   ### Sprint 8
+  [Sprint 8 documents]()
 
 ## Set-Up
 ### Requirements
-
 ##### Install:
 - Java JDK 25
 - Maven
@@ -81,11 +114,8 @@ Localisation was implemented by using resource bundles. The application supports
   - mvn clean install
 - Launch the application from the Main class
 
-### Supported languages
-- English
-- Finnish
-- Korean
-- Japanese
+### Structure
+- explain main directories
 
 ## Authors
 
@@ -93,3 +123,6 @@ Team members:
 - Janette Kotanen
 - Aatu Laakso
 - Sonja Meskus
+
+Course project:
+- S26 - Ohjelmistotuotantoprojekti 1&2
