@@ -32,9 +32,7 @@ public class SignInController {
     private Stage stage;
     private Scene scene;
     private User currentUser;
-    final ChoiceBox<String> cb = new ChoiceBox<>(
-            //FXCollections.observableArrayList("English", "Suomeksi", "日本語で", "한국어")
-    );
+    final ChoiceBox<String> cb = new ChoiceBox<>();
     Locale locale = Locale.getDefault();
 
     @FXML
