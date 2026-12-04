@@ -77,21 +77,67 @@ excites and motivates users to study.
 ## Project Plan & Sprint Structure
 - development methology eg agile scrum
 - Sprint lenght
-- Overview of all sprints
   ### Sprint 1
-  [Sprint 1 documents]()
+##### Overview
+During the first sprint, we planned the project
+by creating a project plan and vision. We also created user stories to
+describe the features of the application while also creating a user
+story backlog in Trello. We also needed to think about the risks and scope of the
+project.
+
+##### Project plan summary
+Flashes app is intended to help students and teachers
+ aid studies through interactive flashcards and quizzes.
+##### Vision
+The vision of the project is to create an easy-to-use application that
+excites and motivates users to study.
+The actual project vision can be found in the Reports folder or by clicking [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/blob/main/Documents/Reports/Flashers_vision-1.pdf).
+
+##### Risk and Scope definition
+The main risk is that the team will not be able to deliver the project on time, or
+that the scope defined will be too large.
+
+In the application, the user will be able to create a personal account. While logged in the user will be able to create, modify and categorize flashcards and create quizzes of the flashcards.
+
+
+  [Sprint 1 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_1)
   ### Sprint 2
   [Sprint 2 documents]()
   ### Sprint 3
   [Sprint 3 documents]()
   ### Sprint 4
-  [Sprint 4 documents]()
+##### Overview
+During the fourth sprint, we focused on getting the
+application to Docker. 
+
+  [Sprint 4 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_4)
   ### Sprint 5
   [Sprint 5 documents]()
   ### Sprint 6
   [Sprint 6 documents]()
   ### Sprint 7
-  [Sprint 7 documents]()
+##### Overview
+During the seventh sprint, we focused on quality assurance
+and testing. We installed SonarQube and added it to the pipeline and
+fixed the code quality issues. Functional and non-functional tests were conducted.
+
+##### SonarQube and code quality
+SonarQube was used to analyze the code quality of the application. 
+We cleaned the code according to SonarQube recommendations and
+fixed the code quality issues. The goal was to make the code more readable and maintainable,
+while keeping up with quality standards.
+
+##### Functional and non-functional tests
+We conducted functional and non-functional tests to ensure that the application
+works as expected and heuristic evaluation to ensure that the application is usable.
+We also conducted user acceptance tests to ensure that the application meets the user's expectations.
+The tests all passed, though there were some small issues that were found and fixed.
+
+The User acceptance test results can be found in the Reports folder or by clicking [here.](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Reports)
+
+The Heuristic evaluation results can be found in the Reports folder or by clicking [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Reports/Heuristics).
+
+  [Sprint 7 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_7)
   ### Sprint 8
   [Sprint 8 documents]()
 
