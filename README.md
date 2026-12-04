@@ -115,7 +115,9 @@ excites and motivates users to study.
 - Launch the application from the Main class
 
 ### Structure
-- explain main directories
+- entity: Classes for handling the data from tables User, Card and Language
+- dao & datasource: Classes for retrieving that data from the database
+- controller: Classes that handle the operations of different views
 
 ## Authors
 
