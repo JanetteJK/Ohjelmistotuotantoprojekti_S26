@@ -75,8 +75,8 @@ excites and motivates users to study.
 
 
 ## Project Plan & Sprint Structure
-- development methology eg agile scrum
-- Sprint lenght
+- development methodology e.g. agile, scrum
+- Sprint length
   ### Sprint 1
 ##### Overview
 During the first sprint, we planned the project
@@ -102,7 +102,23 @@ In the application, the user will be able to create a personal account. While lo
 
   [Sprint 1 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_1)
   ### Sprint 2
-  [Sprint 2 documents]()
+##### Overview
+In the second sprint, we focused primarily on finalising the initial design of the application and preparing the app itself for continuous integrated testing.
+On the design side, we created an SQL database code and implemented the design of the UI. On the testing side, we integrated JaCoCo and Unit Testing.
+##### Original design
+In the original design, a quiz table was also implemented with the intention being for the user to be able to save and share the quizzes they created.
+We scrapped this functionality later, and so we removed the table from the final design. The inclusion of a language table was also a later addition,
+as internationalisation was not in the original outline of the project's scope.
+
+[Finalised database design](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/blob/main/Documents/Diagrams/database_diagram.png)
+
+The UI has remained functionally the same throughout, with little variation in overall design.
+
+##### Continuous Testing
+JUnit was used to handle unit testing and JaCoCo was used to handle code coverage. JaCoCo implementation was minimal until later integration of Jenkins,
+which allowed for continuous code coverage and unit test monitoring.
+
+  [Sprint 2 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_2)
   ### Sprint 3
   [Sprint 3 documents]()
   ### Sprint 4
@@ -112,7 +128,20 @@ application to Docker.
 
   [Sprint 4 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_4)
   ### Sprint 5
-  [Sprint 5 documents]()
+##### Overview
+Sprint 5 was primarily focused on internationalisation of the app, by localising the text of the app into Finnish, Japanese and Korean and implementing a language selection.
+
+##### Localisation
+Translating the in-app text proved very simple, as most table editing software nowadays comes with an in-built translation service. The overall process took less than half an hour.
+Later UI additions would be manually translated.
+
+[Initial localisation table](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/blob/main/Documents/Diagrams/Localization_tables_g4.pdf)
+
+##### Language Selection
+Implementing the language selection itself proved also to be quite simple, as we decided to only allow changing language before logging in, to minimise possible edge-cases and bugs.
+This proved to be wise, since fixing the resulting bugs in JavaFX proved to be the most laborious part of the implementation as a whole.
+
+  [Sprint 5 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_5)
   ### Sprint 6
   [Sprint 6 documents]()
   ### Sprint 7
@@ -139,6 +168,9 @@ The Heuristic evaluation results can be found in the Reports folder or by clicki
 
   [Sprint 7 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_7)
   ### Sprint 8
+##### Overview
+Sprint 8 was focused on documentation. Work primarily consisted of updating the README file (that's what you're reading!)
+and collecting the various illustrative diagrams created throughout the project in the Git.
   [Sprint 8 documents]()
 
 ## Set-Up
