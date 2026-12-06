@@ -120,7 +120,34 @@ which allowed for continuous code coverage and unit test monitoring.
 
   [Sprint 2 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_2)
   ### Sprint 3
-  [Sprint 3 documents]()
+##### Overview
+During Sprint 3, we focused on implementing functionality for user registration and login and flashcard creation. We also integrated Jenkins to automate the build and testing process.
+
+#####	UI Framework and Design Approach
+The user interface was implemented using JavaFX. The design is a retro-inspired visual style. The UI was designed to be simple and easy to navigate.
+
+#####	Screens Implemented
+The following screens were implemented during Sprint 3:
+-	User registration page
+-	User login page
+-	User welcome page
+-	Flashcard creation page
+  
+#####	Code Coverage Goals and Tools
+The goal was to achieve at least 80% code coverage. Code coverage was measured using JaCoCo.
+
+#####	Jenkins Pipeline
+Jenkins was integrated to automate the application's build, testing, and deployment-related processes. The pipeline consists of the following stages:
+1.	Git Repository: Clones the project repository from GitHub.
+2.	Maven Build: Installs the required dependencies and builds the application.
+3.	JUnit Tests: Runs automated tests to verify the functionality of the application.
+4.	JaCoCo: Measures code coverage and generates a coverage report.
+5.	Docker Image: Builds a Docker image of the application.
+6.	Docker Hub: Pushes the Docker image to Docker Hub.
+   
+SonarQube analysis was added to the Jenkins pipeline later in Sprint 7 to provide additional code quality analysis.
+
+  [Sprint 3 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_3)
   ### Sprint 4
 ##### Overview
 During the fourth sprint, we focused on getting the
