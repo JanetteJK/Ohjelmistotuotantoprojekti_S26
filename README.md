@@ -130,7 +130,7 @@ which allowed for continuous code coverage and unit test monitoring.
   
   ### Sprint 3
   ##### Overview
-During Sprint 3, we focused on implementing functionality for user registration and login and flashcard creation. We also integrated Jenkins to automate the build and testing process.
+During the third sprint, we focused on implementing functionality for user registration and login and flashcard creation. We also integrated Jenkins to automate the build and testing process.
 
 #####	UI Framework and Design Approach
 The user interface was implemented using JavaFX. The design is a retro-inspired visual style. The UI was designed to be simple and easy to navigate.
@@ -190,8 +190,31 @@ Implementing the language selection itself proved also to be quite simple, as we
 This proved to be wise, since fixing the resulting bugs in JavaFX proved to be the most laborious part of the implementation as a whole.
 
 [Sprint 5 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_5)
+
   ### Sprint 6
-  [Sprint 6 documents]()
+  ##### Overview
+During the sixth sprint we focused on database localization, architecture design documentation, stastistical code review, code clean-up and refactoring and acceptance test planning. We also implemented flashcard categories.
+
+##### Language- or region-specific data handling
+We added a new database table called ‘languages’ for database localization. The translated_lang field is used to display the full language names when the user selects the application language during login.
+
+##### Migration or schema changes
+We added new table to the database schema. It contains the following columns:
+-	lang: the language code (e.g., ‘en’)
+-	translated_lang: full language name translated in the corresponding language (e.g., ‘English’)
+-	db_message: a message intended to be displayed when user submits a flashcard (e.g., ‘Flashcard saved.’) 
+
+##### Validation approach
+The database localization functionality was validated using JUnit tests. The tests were used to verify that language information was retrieved correctly.
+
+Architectural design documents can be found [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Diagrams).
+
+Statistical code review can be found [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/blob/main/Documents/Reports/statiscticalcodereview.pdf).
+
+Acceptance test plan can be found [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/blob/main/Documents/Reports/Acceptance_test_planning_G4.pdf).
+
+  [Sprint 6 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_6)
+
   ### Sprint 7
 ##### Overview
 During the seventh sprint, we focused on quality assurance
