@@ -269,7 +269,7 @@ The Heuristic evaluation results can be found in the Reports folder or by clicki
 
 Team members:
 - Janette Kotanen – Scrum Master, UI/UX Designer, Front-end Developer, Back-end Developer, Localization, Graphic Designer
-- Aatu Laakso – Scrum Master, Back-end Developer, Localization
+- Aatu Laakso – Scrum Master, Back-end Developer, Localization, Code Cleanup
 - Sonja Meskus – Scrum Master, Back-end Developer, Database Developer, Tester, Pipeline Developer
 
 Course project:
