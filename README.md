@@ -75,9 +75,17 @@ excites and motivates users to study.
 
 
 ## Project Plan & Sprint Structure
-- development methology eg agile scrum
-- Sprint lenght
-  ### Sprint 1
+The project is developed during autumn semester 2026.
+The chosen development methodology was agile and scrum, with 12 weeks to complete the project.
+The time was divided into eight sprints with each sprint spanning two weeks.
+
+For each sprint a project plan
+was created, and a user story backlog was created in Trello. The sprint backlog was then prioritized and divided into tasks.
+After each sprint, a sprint review was held and documented to reflect on the sprint and to plan for the next sprint.
+
+The following chapters hold summaries of the sprints along with links to all mentioned documentation.
+
+### Sprint 1
 ##### Overview
 During the first sprint, we planned the project
 by creating a project plan and vision. We also created user stories to
@@ -108,7 +116,18 @@ In the application, the user will be able to create a personal account. While lo
   ### Sprint 4
 ##### Overview
 During the fourth sprint, we focused on getting the
-application to Docker. 
+application to Docker. Docker is a containerization platform that allows us to package our application and its dependencies into a lightweight,
+self-sufficient container that can run on any machine.
+
+The main purpose of Docker is to make it easier to deploy and run applications,
+especially applications that require complex dependencies or are not easily
+installed on a user's machine. Using Docker, the application can be tested while eliminating the
+'it works on my machine' problem.
+
+During sprint 4, the application was packaged into a Docker image and pushed to Docker Hub.
+From there, the image could be run on Xming.
+
+See our Docker file [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/blob/main/Dockerfile)
 
   [Sprint 4 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_4)
   ### Sprint 5
@@ -168,9 +187,9 @@ The Heuristic evaluation results can be found in the Reports folder or by clicki
 ## Authors
 
 Team members:
-- Janette Kotanen
-- Aatu Laakso
-- Sonja Meskus
+- Janette Kotanen – Scrum Master, UI/UX Designer, Front-end Developer, Back-end Developer, Localization, Graphic Designer
+- Aatu Laakso – Scrum Master, Back-end Developer, Localization
+- Sonja Meskus – Scrum Master, Back-end Developer, Database Developer, Tester, Pipeline Developer
 
 Course project:
 - S26 - Ohjelmistotuotantoprojekti 1&2
