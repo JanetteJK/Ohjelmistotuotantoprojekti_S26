@@ -105,19 +105,21 @@ In the application, the user will be able to create a personal account. While lo
   [Sprint 1 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_1)
   ### Sprint 2
 ##### Overview
-In the second sprint, we focused primarily on finalising the initial design of the application and preparing the app itself for continuous integrated testing.
-On the design side, we created an SQL database code and implemented the design of the UI. On the testing side, we integrated JaCoCo and Unit Testing.
+In the second sprint, we focused primarily on finalising the initial design of the application
+and preparing the app itself for continuous integrated testing. On the design side, we created an SQL database code
+and implemented the design of the UI. On the testing side, we integrated JaCoCo and Unit Testing.
 ##### Original design
 In the original design, a quiz table was also implemented with the intention being for the user to be able to save and share the quizzes they created.
-We scrapped this functionality later, and so we removed the table from the final design. The inclusion of a language table was also a later addition,
-as internationalisation was not in the original outline of the project's scope.
+We scrapped this functionality later, and so we removed the table from the final design.
+The inclusion of a language table was also a later addition, as internationalisation was not in the original outline of the project's scope.
 
 [Finalised database design](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/blob/main/Documents/Diagrams/database_diagram.png)
 
 The UI has remained functionally the same throughout, with little variation in overall design.
 
 ##### Continuous Testing
-JUnit was used to handle unit testing and JaCoCo was used to handle code coverage. JaCoCo implementation was minimal until later integration of Jenkins,
+JUnit was used to handle unit testing and JaCoCo was used to handle code coverage.
+JaCoCo implementation was minimal until later integration of Jenkins,
 which allowed for continuous code coverage and unit test monitoring.
 
 [Sprint 2 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_2)
@@ -171,7 +173,8 @@ See our Docker file [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojek
   [Sprint 4 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_4)
   ### Sprint 5
 ##### Overview
-Sprint 5 was primarily focused on internationalization of the app, by localizing the text of the app into Finnish, Japanese and Korean and implementing a language selection.
+Sprint 5 was primarily focused on internationalization of the app,
+by localizing the text of the app into Finnish, Japanese and Korean and implementing a language selection.
 
 ##### Localisation
 Translating the in-app text proved basic, as most table editing software nowadays comes with an in-built translation service. The overall process took less than half an hour.
@@ -233,8 +236,10 @@ The Heuristic evaluation results can be found in the Reports folder or by clicki
 
   [Sprint 7 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_7)
   ### Sprint 8
+##### Overview
+Sprint 8 consisted of finalising the Git. This included some code cleanup, but mostly consisted of updating the readme and including all relevant diagrams.
   
-  [Sprint 8 documents]()
+  [Sprint 8 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_8)
 
 ## Set-Up
 ### Requirements
