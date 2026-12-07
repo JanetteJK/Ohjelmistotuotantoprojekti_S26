@@ -26,12 +26,6 @@ The first four sprints are dedicated to the development of the application and t
 | CI/CD          | Jenkins          |
 | Code Cleanup   | SonarQube        |
 
-
-### Design and Development Methodology
-
-The main program uses the MVC model, with multiple controller classes to handle the individual pages of the program.
-
-
 ### Functional Testing
 #### Unit testing
 Unit test were implemented by using JUnit 5. Mockito was used to mock database and especially JavaFX components to prevent tests from opening GUI windows.
@@ -54,7 +48,7 @@ The user can change the language before signing in. The database localisation is
 - Korean
 - Japanese
 ## Product Vision
-The product vision can be found in the Reports folder or by clicking [here]().
+The product vision can be found in the Reports folder or by clicking [here](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/blob/main/Documents/Reports/Flashers_vision-1.pdf).
 The main goal is to create an easy-to-use application that
 excites and motivates users to study.
 
@@ -239,6 +233,7 @@ The Heuristic evaluation results can be found in the Reports folder or by clicki
 
   [Sprint 7 documents](https://github.com/JanetteJK/Ohjelmistotuotantoprojekti_S26/tree/main/Documents/Sprint_7)
   ### Sprint 8
+  
   [Sprint 8 documents]()
 
 ## Set-Up
