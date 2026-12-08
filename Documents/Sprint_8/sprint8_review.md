@@ -20,5 +20,5 @@ The goal for sprint 7 was to prepare the project Git for final review. This incl
 | Team member     | Hours spent |
 |-----------------|-------------|
 | Aatu Laakso     | 8        |
-| Janette Kotanen | 8          |
+| Janette Kotanen | 10          |
 | Sonja Meskus    | 8          |
