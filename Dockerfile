@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y \
     libglib2.0-0 \
     libgl1 \
     libglx0 \
+    fonts-noto-cjk \
     && rm -rf /var/lib/apt/lists/*
 COPY pom.xml .
 COPY . /app
